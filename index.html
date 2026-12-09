@@ -2197,10 +2197,15 @@ tecnicoBase.name;
  
 certificateTechnicianId.textContent =
 tecnicoBase.id;
-const primerNombre =
-String(tecnicoBase.name || '')
+const partesNombre = String(tecnicoBase.name || '')
 .trim()
-.split(' ')[0];
+.split(' ')
+.filter(Boolean);
+
+const nombreArchivo =
+partesNombre.length >= 2
+? `${partesNombre[0]} ${partesNombre[1]}`
+: partesNombre[0];
 
 const posiblesExtensiones = [
 'jpg',
@@ -2247,7 +2252,7 @@ employeePhoto.onerror = function () {
 employeePhoto.dataset.extension = 'jpg';
 
 employeePhoto.src =
-`imagenes-certificados/${primerNombre}.jpg`;
+`imagenes-certificados/${nombreArchivo}.jpg`;
 
 employeePhoto.classList.remove(
 'hidden'
