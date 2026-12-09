@@ -2154,8 +2154,7 @@ const empleadoId = String(tecnicoBase.id);
 // Obtener TODAS las evaluaciones aprobadas
 // correspondientes a este técnico
 let certificaciones = testHistory.filter(item =>
-String(item.id) === empleadoId &&
-item.status === "APROBADO"
+    String(item.id) === empleadoId
 );
  
 // Si existen varias evaluaciones de la misma operación,
