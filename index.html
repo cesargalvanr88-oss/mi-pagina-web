@@ -2832,20 +2832,79 @@ if (btnResetDefaultQuestions)
 
 });
 
-        btnDeleteCurrentOp.addEventListener('click', () => {
-            const opName = adminOpSelector.value;
-            const keys = Object.keys(dbOperations);
-            if (keys.length <= 1) {
-                alert("Debe existir al menos una operación en el sistema.");
-                return;
-            }
-            if (confirm(`¿Está seguro de eliminar la operación "${opName}" y todas sus preguntas asociadas?`)) {
-                delete dbOperations[opName];
-                saveOperationsToCloud();
-                populateOperationSelects();
-                loadAdminQuestions();
-            }
-        });
+       btnDeleteCurrentOp.addEventListener('click', async () => {
+
+    const opName = adminOpSelector.value;
+
+    if (!opName) {
+        alert('Seleccione una operación');
+        return;
+    }
+
+    const keys = Object.keys(dbOperations);
+
+    if (keys.length <= 1) {
+        alert(
+            'Debe existir al menos una operación en el sistema.'
+        );
+        return;
+    }
+
+    if (
+        !confirm(
+            `¿Eliminar la operación "${opName}" y todas sus preguntas?`
+        )
+    ) {
+        return;
+    }
+
+    try {
+
+        const operationId =
+            opName.replace(/[\/\\]/g, '_');
+
+        // Eliminar de Firestore
+        if (isFirebaseInitialized && db) {
+
+            await deleteDoc(
+                doc(
+                    db,
+                    'artifacts',
+                    appId,
+                    'operations',
+                    operationId
+                )
+            );
+
+        }
+
+        // Eliminar localmente
+        delete dbOperations[opName];
+
+        localStorage.setItem(
+            'ame_operations',
+            JSON.stringify(dbOperations)
+        );
+
+        populateOperationSelects();
+
+        adminOpSelector.value = '';
+
+        loadAdminQuestions();
+
+        alert('Operación eliminada correctamente');
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            'Error al eliminar la operación.'
+        );
+
+    }
+
+});
 
         btnNewQuestion.addEventListener('click', () => {
             formTitle.innerHTML = `<i class="fa-solid fa-circle-plus"></i><span>Agregar Nueva Pregunta</span>`;
