@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARMAN - Portal Principal de Matrices Operativas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        harman: {
+                            sky: '#88C8E8',
+                            skybox: '#C6E7F7',
+                            banner: '#0B4666',
+                            blue: '#005596',
+                            darkblue: '#003B6A',
+                            lightblue: '#D3E5F3'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            color: #1E293B;
+        }
+        .font-condensed {
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .excel-banner-bevel {
+            background: linear-gradient(180deg, #135B82 0%, #093B57 100%);
+            border-top: 3px solid #3B82A6;
+            border-left: 3px solid #3B82A6;
+            border-right: 3px solid #042233;
+            border-bottom: 3px solid #042233;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #FFFFFF !important; }
+            @page { size: letter portrait; margin: 0.4cm; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Barra Superior -->
+    <header class="no-print bg-slate-900 border-b border-slate-800 sticky top-0 z-40 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white px-3 py-1 rounded shadow font-black text-harman-blue italic text-xl font-condensed tracking-tighter">
+                    HARMAN
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold text-white uppercase tracking-wider">Portal de Matrices HARMAN</h1>
+                    <p class="text-[11px] text-slate-400">Acceso rápido a Programas FA, Pilot PCBA y Partes Pilotos (CRF)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="btnBackHome" onclick="openHome()" class="hidden px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold rounded-lg shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Menú Principal</span>
+                </button>
+                <button onclick="window.print()" class="px-3 py-1.5 bg-harman-blue hover:bg-harman-darkblue text-white text-xs font-bold rounded-lg shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-print"></i>
+                    <span class="hidden sm:inline">Imprimir</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA PRINCIPAL CON 3 BOTONES PARA ABRIR CADA MATRIZ                 -->
+    <!-- ===================================================================== -->
+    <section id="home-portal" class="flex-grow flex items-center justify-center px-4 py-10">
+        <div class="max-w-6xl w-full space-y-8">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-harman-blue/25 border border-sky-400/30 text-sky-300 text-xs font-mono uppercase">
+                    HARMAN Automotive • Pilot Factory
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Selecciona la Matriz que deseas abrir
+                </h2>
+                <p class="text-sm text-slate-400 max-w-2xl mx-auto">
+                    Cada botón abre su matriz interactiva completa con consulta, alimentación de registros y exportación.
+                </p>
+            </div>
+
+            <!-- 3 BOTONES PRINCIPALES -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- BOTÓN / MATRIZ 1: MATRIZ DE PROGRAMAS FA -->
+                <button onclick="openMatrix('matrix-fa')" class="group text-left bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700 hover:border-sky-400 rounded-2xl p-6 shadow-2xl transition-all duration-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-xl bg-harman-blue/30 border border-sky-400/40 flex items-center justify-center text-sky-300 text-2xl group-hover:scale-105 transition">
+                            <i class="fa-solid fa-table-list"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-mono font-bold text-sky-400 uppercase">Matriz 01 • Ensamble Final</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1">Matriz de Programas FA</h3>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Carátula MRT (Principal), Matriz FA (Alimentación), Matriz Parámetros PVA y Matriz Parámetros SGF.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700 flex items-center justify-between text-xs font-bold text-sky-300 group-hover:text-white">
+                        <span>Abrir Matriz FA</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+
+                <!-- BOTÓN / MATRIZ 2: MATRIZ DE PROGRAMAS AME PILOT PCBA -->
+                <button onclick="openMatrix('matrix-pcba')" class="group text-left bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700 hover:border-emerald-400 rounded-2xl p-6 shadow-2xl transition-all duration-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-2xl group-hover:scale-105 transition">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-mono font-bold text-emerald-400 uppercase">Matriz 02 • SMT & THT</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1">Matriz de Programas AME Pilot PCBA</h3>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Carátula PCBA (Principal), Matriz Programas PCBA, Perfiles Reflow & Soldadura y Cuadro de Cambios.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700 flex items-center justify-between text-xs font-bold text-emerald-300 group-hover:text-white">
+                        <span>Abrir Matriz PCBA</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+
+                <!-- BOTÓN / MATRIZ 3: AME MATRIZ DE PARTES PILOTOS (CRF / DATA IO) -->
+                <button onclick="openMatrix('matrix-pilotos')" class="group text-left bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700 hover:border-amber-400 rounded-2xl p-6 shadow-2xl transition-all duration-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-2xl group-hover:scale-105 transition">
+                            <i class="fa-solid fa-barcode"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-mono font-bold text-amber-400 uppercase">Matriz 03 • Control por CRF</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1">AME Matriz de Partes Pilotos</h3>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Pestañas DATA IO, PCBA_MRT, HAFT, Informacion DataIO e Informacion PCBA o MRT con búsqueda por CRF.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700 flex items-center justify-between text-xs font-bold text-amber-300 group-hover:text-white">
+                        <span>Abrir Matriz Partes Pilotos</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENEDOR DE MATRICES COMPLETAS (COMO EN LAS CAPTURAS ORIGINALES)   -->
+    <!-- ===================================================================== -->
+    <main id="matrix-workspace" class="hidden flex-grow max-w-7xl w-full mx-auto px-2 sm:px-4 lg:px-8 py-4 sm:py-6 space-y-4">
+
+        <!-- Selector rápido de las 3 matrices arriba del área de trabajo -->
+        <div class="no-print bg-slate-800 border border-slate-700 rounded-xl p-2 flex flex-wrap gap-2">
+            <button id="switch-matrix-fa" onclick="openMatrix('matrix-fa')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 hover:bg-harman-blue hover:text-white transition">
+                1. Matriz de Programas FA
+            </button>
+            <button id="switch-matrix-pcba" onclick="openMatrix('matrix-pcba')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 hover:bg-emerald-600 hover:text-white transition">
+                2. Matriz de Programas AME Pilot PCBA
+            </button>
+            <button id="switch-matrix-pilotos" onclick="openMatrix('matrix-pilotos')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 hover:bg-amber-600 hover:text-white transition">
+                3. AME Matriz de Partes Pilotos (CRF)
+            </button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- MATRIZ 1 COMPLETA: MATRIZ DE PROGRAMAS FA (IMAGEN 3)              -->
+        <!-- ================================================================= -->
+        <section id="matrix-fa" class="matrix-panel hidden space-y-4">
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 text-white flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white px-2.5 py-1 rounded font-black text-harman-blue italic text-lg font-condensed">HARMAN</div>
+                    <div>
+                        <h2 class="text-sm font-bold uppercase flex items-center gap-2">
+                            MATRIZ DE PROGRAMAS FA
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 font-mono">V06_08_26</span>
+                        </h2>
+                        <p class="text-[11px] text-slate-400">Sistema Digital de Carátulas MRT y Parámetros de Proceso</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchFaSubTab('fa-sub-caratula')" id="fa-tab-btn-caratula" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-harman-blue text-white">
+                        <i class="fa-solid fa-file-invoice mr-1"></i> Carátula MRT (Principal)
+                    </button>
+                    <button onclick="switchFaSubTab('fa-sub-matriz')" id="fa-tab-btn-matriz" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-table-list mr-1"></i> Matriz FA (Alimentación)
+                    </button>
+                    <button onclick="switchFaSubTab('fa-sub-pva')" id="fa-tab-btn-pva" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-sliders mr-1"></i> Matriz Parámetros PVA
+                    </button>
+                    <button onclick="switchFaSubTab('fa-sub-sgf')" id="fa-tab-btn-sgf" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-gears mr-1"></i> Matriz Parámetros SGF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 1A: Carátula MRT -->
+            <div id="fa-sub-caratula" class="fa-sub-view space-y-4">
+                <div class="no-print bg-slate-800 border border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-300"><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Carga Rápida de Pruebas:</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="quickLoadFA('4203469', 'A')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-blue text-slate-300 hover:text-white text-xs font-mono rounded border border-slate-700">GM 4203469 (Rev A)</button>
+                        <button onclick="quickLoadFA('4195175', 'A')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-blue text-slate-300 hover:text-white text-xs font-mono rounded border border-slate-700">Stellantis 4195175 (Rev A)</button>
+                        <button onclick="quickLoadFA('4195389', 'A')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-blue text-slate-300 hover:text-white text-xs font-mono rounded border border-slate-700">Subaru 4195389 (Rev A)</button>
+                        <button onclick="quickLoadFA('4196785', 'A')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-blue text-slate-300 hover:text-white text-xs font-mono rounded border border-slate-700">Stellantis 4196785 (Rev A)</button>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-harman-blue rounded-lg shadow-2xl p-4 sm:p-6 text-slate-900 max-w-5xl mx-auto">
+                    <div class="flex justify-between items-center border-b-2 border-harman-blue pb-3 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-3xl font-bold font-condensed tracking-tighter text-harman-blue italic">HARMAN</span>
+                            <span class="text-[10px] text-slate-400 border-l border-slate-300 pl-2 font-mono">A SAMSUNG COMPANY</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-sm sm:text-base font-bold uppercase tracking-wider text-harman-darkblue font-condensed">MATRIZ DE PROGRAMAS FA</h3>
+                            <span class="text-[10px] text-slate-500 uppercase tracking-widest block font-mono">CONTROL DE PROCESO & DISPENSADO</span>
+                        </div>
+                        <div class="text-right text-[10px] font-mono text-slate-500">
+                            <div>Doc: FA-06_08_26</div>
+                            <div>Hoja: 1 de 1</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-harman-lightblue/40 border-2 border-harman-blue rounded-md p-3 mb-4">
+                        <div class="text-center mb-2">
+                            <h4 class="text-xs sm:text-sm font-bold uppercase font-condensed tracking-wider text-harman-darkblue">
+                                INGRESA EL NP DEL MRT Y LA REVISIÓN CORRESPONDIENTE SEGÚN EL CRF
+                            </h4>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+                            <div class="flex items-center space-x-2">
+                                <label class="text-xs sm:text-sm font-bold uppercase font-condensed text-harman-darkblue">MRT:</label>
+                                <input type="text" id="faSearchNP" value="4203469" class="w-32 sm:w-40 bg-white border-2 border-emerald-600 rounded px-2.5 py-1 text-sm font-bold code-font text-emerald-700">
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <label class="text-xs sm:text-sm font-bold uppercase font-condensed text-harman-darkblue">REV.:</label>
+                                <input type="text" id="faSearchREV" value="A" class="w-16 bg-white border-2 border-harman-blue rounded px-2 py-1 text-sm font-bold code-font text-center text-harman-darkblue uppercase">
+                            </div>
+                            <button onclick="executeFaSearch()" class="px-4 py-1.5 bg-harman-blue hover:bg-harman-darkblue text-white text-xs font-bold uppercase rounded shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>CARGAR FICHA</span>
+                            </button>
+                            <div class="text-[10px] text-slate-500 font-mono hidden md:block border-l border-slate-300 pl-3">
+                                <div>Ejemplo: <strong>1234567 | 7 caracteres</strong></div>
+                                <div>REV | <strong>Letra o Número</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="border-2 border-harman-blue rounded overflow-hidden">
+                            <div class="bg-harman-lightblue text-harman-darkblue px-3 py-1 font-bold uppercase font-condensed border-b border-harman-blue flex justify-between">
+                                <span><i class="fa-solid fa-circle-info mr-1"></i> INFORMACIÓN GENERAL</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-mono">REGISTRO ACTIVO</span>
+                            </div>
+                            <div class="p-2.5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="flex items-center border border-slate-300 rounded px-2.5 py-1.5 bg-slate-50">
+                                    <span class="font-bold uppercase font-condensed w-24 text-slate-600">CLIENTE:</span>
+                                    <span id="faCardCliente" class="font-bold code-font text-slate-900">GM</span>
+                                </div>
+                                <div class="flex items-center border border-slate-300 rounded px-2.5 py-1.5 bg-slate-50">
+                                    <span class="font-bold uppercase font-condensed w-24 text-slate-600">PROYECTO:</span>
+                                    <span id="faCardProyecto" class="font-bold code-font text-slate-900">AMP SDV 2.0 AUX HP 15CH 25V DV MRT G254</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-harman-blue rounded overflow-hidden">
+                            <div class="bg-harman-lightblue text-harman-darkblue px-3 py-1 font-bold uppercase font-condensed border-b border-harman-blue">
+                                <i class="fa-solid fa-spray-can mr-1"></i> DISPENSADO (PVA & SGF)
+                            </div>
+                            <div class="p-2.5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-1.5">
+                                    <div class="bg-slate-100 p-1.5 rounded font-bold text-harman-darkblue text-[11px] uppercase border-l-4 border-harman-blue">ESPECIFICACIÓN DE DISPENSADO PVA</div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">PROGRAMA INSP. PVA:</span><span id="faProgInspPva" class="font-mono font-bold">NA</span></div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">PROGRAMA PVA:</span><span id="faProgPva" class="font-mono font-bold text-harman-blue">NA</span></div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">FIXTURE PVA:</span><span id="faFixPva" class="font-mono font-bold">NA</span></div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">MARCA / PN PASTA PVA:</span><span id="faMarcaPva" class="font-mono font-bold">NA / NA</span></div>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <div class="bg-slate-100 p-1.5 rounded font-bold text-harman-darkblue text-[11px] uppercase border-l-4 border-cyan-600">ESPECIFICACIÓN DE DISPENSADO SGF (SCHEUGENPFLUG)</div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">PROGRAMA INSP. SGF:</span><span id="faProgInspSgf" class="font-mono font-bold">NA</span></div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">PROGRAMA SGF:</span><span id="faProgSgf" class="font-mono font-bold text-cyan-700">GM SDV 15CH</span></div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">FIXTURE SGF:</span><span id="faFixSgf" class="font-mono font-bold">H-09-SCHEUGFIX-A-FA-01</span></div>
+                                    <div class="flex justify-between border border-slate-200 px-2 py-1 rounded"><span class="text-slate-600 font-bold">MARCA / PN PASTA SGF:</span><span id="faMarcaSgf" class="font-mono font-bold">MOMENTIVE / 41100411</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-harman-blue rounded overflow-hidden">
+                            <div class="bg-harman-lightblue text-harman-darkblue px-3 py-1 font-bold uppercase font-condensed border-b border-harman-blue">
+                                <i class="fa-solid fa-comment-dots mr-1"></i> COMENTARIOS Y ESPECIFICACIONES DE PROCESO
+                            </div>
+                            <div class="p-2.5">
+                                <div id="faCardComentarios" class="text-xs code-font bg-slate-50 p-2 rounded border border-slate-200 text-slate-700">
+                                    CDA: 4201545 / Programa para plasma cover - Dissible_Cover_15CH / Programa para plasma Housing - Housing_15CH / Programa en sealent B25 Y B25 / Programa de Leak Test - Leak_Test_15CH
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 1B: Matriz FA (Alimentación) -->
+            <div id="fa-sub-matriz" class="fa-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 space-y-3 text-white">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h3 class="text-sm font-bold">Matriz FA — Base de Alimentación de Programas</h3>
+                    <button onclick="openFaAddModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg">
+                        <i class="fa-solid fa-plus mr-1"></i> Nuevo Registro FA
+                    </button>
+                </div>
+                <div class="overflow-x-auto border border-slate-700 rounded-lg">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-slate-900 text-slate-400 font-mono text-[10px] uppercase border-b border-slate-700">
+                            <tr>
+                                <th class="p-3">CRF</th>
+                                <th class="p-3">Cliente</th>
+                                <th class="p-3">Proyecto</th>
+                                <th class="p-3">NP MRT</th>
+                                <th class="p-3 text-center">Rev</th>
+                                <th class="p-3">Prog. PVA</th>
+                                <th class="p-3">Prog. SGF</th>
+                                <th class="p-3">Punta ST1</th>
+                                <th class="p-3 text-right">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faFullTableBody" class="divide-y divide-slate-700 text-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 1C: Matriz Parámetros PVA -->
+            <div id="fa-sub-pva" class="fa-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 space-y-3 text-white">
+                <h3 class="text-sm font-bold">Parámetros de Operación PVA</h3>
+                <div class="overflow-x-auto border border-slate-700 rounded-lg">
+                    <table class="w-full text-left text-xs font-mono border-collapse">
+                        <thead class="bg-slate-900 text-slate-400 text-[10px] uppercase border-b border-slate-700">
+                            <tr>
+                                <th class="p-3">Marca Pasta</th>
+                                <th class="p-3">NP Pasta</th>
+                                <th class="p-3 text-center">Preload A (PSI)</th>
+                                <th class="p-3 text-center">Preload B (PSI)</th>
+                                <th class="p-3 text-center">RPM A</th>
+                                <th class="p-3 text-center">RPM B</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faPvaTableBody" class="divide-y divide-slate-700 text-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 1D: Matriz Parámetros SGF -->
+            <div id="fa-sub-sgf" class="fa-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 space-y-3 text-white">
+                <h3 class="text-sm font-bold">Parámetros Scheugenpflug (SGF)</h3>
+                <div class="overflow-x-auto border border-slate-700 rounded-lg">
+                    <table class="w-full text-left text-xs font-mono border-collapse">
+                        <thead class="bg-slate-900 text-slate-400 text-[10px] uppercase border-b border-slate-700">
+                            <tr>
+                                <th class="p-3">Marca Pasta</th>
+                                <th class="p-3">NP Pasta</th>
+                                <th class="p-3 text-center">Cabezal</th>
+                                <th class="p-3 text-center">Priming</th>
+                                <th class="p-3 text-center">Volumen</th>
+                                <th class="p-3 text-center">Cartridge</th>
+                                <th class="p-3 text-center">Pot Life (min)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faSgfTableBody" class="divide-y divide-slate-700 text-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- MATRIZ 2 COMPLETA: MATRIZ DE PROGRAMAS AME PILOT PCBA (IMAGEN 2)  -->
+        <!-- ================================================================= -->
+        <section id="matrix-pcba" class="matrix-panel hidden space-y-4">
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 text-white flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white px-2.5 py-1 rounded font-black text-harman-blue italic text-lg font-condensed">HARMAN</div>
+                    <div>
+                        <h2 class="text-sm font-bold uppercase flex items-center gap-2">
+                            MATRIZ DE PROGRAMAS AME PILOT PCBA
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono">SMT & THT</span>
+                        </h2>
+                        <p class="text-[11px] text-slate-400">Control Digital de Carátulas PCBA, Stencils, Horno Reflow, AOI y Soldadura Selectiva</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchPcbaSubTab('pcba-sub-caratula')" id="pcba-tab-btn-caratula" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-harman-blue text-white">
+                        <i class="fa-solid fa-file-invoice mr-1"></i> Carátula PCBA (Principal)
+                    </button>
+                    <button onclick="switchPcbaSubTab('pcba-sub-matriz')" id="pcba-tab-btn-matriz" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-microchip mr-1"></i> Matriz Programas PCBA (Alimentación)
+                    </button>
+                    <button onclick="switchPcbaSubTab('pcba-sub-reflow')" id="pcba-tab-btn-reflow" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-fire-flame-curved mr-1"></i> Perfiles Reflow & Soldadura
+                    </button>
+                    <button onclick="switchPcbaSubTab('pcba-sub-cambios')" id="pcba-tab-btn-cambios" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Cuadro de Cambios
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 2A: Carátula PCBA -->
+            <div id="pcba-sub-caratula" class="pcba-sub-view space-y-4">
+                <div class="no-print bg-slate-800 border border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-300"><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Carga Rápida de Modelos PCBA:</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="quickLoadPCBA('4201545', 'A')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-blue text-slate-300 hover:text-white text-xs font-mono rounded border border-slate-700">GM 4201545 (Rev A)</button>
+                        <button onclick="quickLoadPCBA('4195170', 'A')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-blue text-slate-300 hover:text-white text-xs font-mono rounded border border-slate-700">Stellantis 4195170 (Rev A)</button>
+                        <button onclick="quickLoadPCBA('4195385', 'A')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-blue text-slate-300 hover:text-white text-xs font-mono rounded border border-slate-700">Subaru 4195385 (Rev A)</button>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-harman-blue rounded-lg shadow-2xl p-4 sm:p-6 text-slate-900 max-w-6xl mx-auto">
+                    <div class="flex justify-between items-center border-b-2 border-harman-blue pb-3 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-3xl font-bold font-condensed tracking-tighter text-harman-blue italic">HARMAN</span>
+                            <span class="text-[10px] text-slate-400 border-l border-slate-300 pl-2 font-mono">A SAMSUNG COMPANY</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-sm sm:text-base font-bold uppercase tracking-wider text-harman-darkblue font-condensed">MATRIZ DE PROGRAMAS AME PILOT PCBA</h3>
+                            <span class="text-[10px] text-slate-500 uppercase tracking-widest block font-mono">HOJA DE ESPECIFICACIÓN DE LÍNEA SMT / THT / CONFORMAL COATING</span>
+                        </div>
+                        <div class="text-right text-[10px] font-mono text-slate-500">
+                            <div>Doc: AME-PCBA-PILOT</div>
+                            <div>Hoja: 1 de 1</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-harman-lightblue/40 border-2 border-harman-blue rounded-md p-3 mb-4">
+                        <div class="text-center mb-2">
+                            <h4 class="text-xs sm:text-sm font-bold uppercase font-condensed tracking-wider text-harman-darkblue">
+                                INGRESA EL NÚMERO DE PARTE (NP PCBA) Y LA REVISIÓN CORRESPONDIENTE SEGÚN EL CRF
+                            </h4>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+                            <div class="flex items-center space-x-2">
+                                <label class="text-xs sm:text-sm font-bold uppercase font-condensed text-harman-darkblue">NP PCBA:</label>
+                                <input type="text" id="pcbaSearchNP" value="4201545" class="w-36 bg-white border-2 border-emerald-600 rounded px-2.5 py-1 text-sm font-bold code-font text-emerald-700">
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <label class="text-xs sm:text-sm font-bold uppercase font-condensed text-harman-darkblue">REV.:</label>
+                                <input type="text" id="pcbaSearchREV" value="A" class="w-16 bg-white border-2 border-harman-blue rounded px-2 py-1 text-sm font-bold code-font text-center text-harman-darkblue uppercase">
+                            </div>
+                            <button onclick="executePcbaSearch()" class="px-4 py-1.5 bg-harman-blue hover:bg-harman-darkblue text-white text-xs font-bold uppercase rounded shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>CARGAR FICHA PCBA</span>
+                            </button>
+                            <div class="text-[10px] text-slate-500 font-mono hidden lg:block border-l border-slate-300 pl-3">
+                                <div>Ejemplo: <strong>4201545 | 7 dígitos</strong></div>
+                                <div>REV: <strong>A, B, 01, etc.</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="border-2 border-harman-blue rounded overflow-hidden">
+                            <div class="bg-harman-lightblue text-harman-darkblue px-3 py-1 font-bold uppercase font-condensed border-b border-harman-blue flex justify-between">
+                                <span><i class="fa-solid fa-circle-info mr-1"></i> 1. INFORMACIÓN GENERAL DEL PROYECTO & PCBA</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-mono">REGISTRO ACTIVO</span>
+                            </div>
+                            <div class="p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="border border-slate-300 rounded px-2.5 py-1.5 bg-slate-50">
+                                    <span class="text-[10px] font-bold uppercase text-slate-500 block">CLIENTE:</span>
+                                    <span id="pcbaCardCliente" class="font-bold code-font text-slate-900">GM</span>
+                                </div>
+                                <div class="border border-slate-300 rounded px-2.5 py-1.5 bg-slate-50">
+                                    <span class="text-[10px] font-bold uppercase text-slate-500 block">PROYECTO / MODELO:</span>
+                                    <span id="pcbaCardProyecto" class="font-bold code-font text-slate-900">AMP SDV 2.0 AUX HP 16CH MAIN PCBA</span>
+                                </div>
+                                <div class="border border-slate-300 rounded px-2.5 py-1.5 bg-slate-50">
+                                    <span class="text-[10px] font-bold uppercase text-slate-500 block">CRF / PCB BARE BOARD:</span>
+                                    <span id="pcbaCardCrf" class="font-bold code-font text-harman-blue">GM100326_4 | PCB-4201540-01 (Panel 2-Up)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-harman-blue rounded overflow-hidden">
+                            <div class="bg-harman-lightblue text-harman-darkblue px-3 py-1 font-bold uppercase font-condensed border-b border-harman-blue">
+                                <i class="fa-solid fa-layer-group mr-1"></i> 2. PROCESO SMT (IMPRESIÓN DE PASTA, MONTAJE, HORNO REFLOW & AOI)
+                            </div>
+                            <div class="p-2.5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-1.5 bg-slate-50 p-2.5 rounded border border-slate-200">
+                                    <div class="bg-harman-blue text-white px-2 py-1 rounded font-bold text-[11px] uppercase flex justify-between">
+                                        <span>LADO TOP (SIDE A / COMP)</span><span class="font-mono text-[10px]">SMT TOP</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-200 py-1"><span>Stencil TOP (ID / Espesor):</span><span id="pcbaStencilTop" class="font-mono font-bold">ST-4201545-T (120 µm)</span></div>
+                                    <div class="flex justify-between border-b border-slate-200 py-1"><span>Programa Impresora (DEK/MPM):</span><span id="pcbaPrinterTop" class="font-mono font-bold text-harman-blue">GM_SDV_16CH_TOP</span></div>
+                                    <div class="flex justify-between py-1"><span>Programa Pick & Place TOP:</span><span id="pcbaPnpTop" class="font-mono font-bold text-emerald-700">NPM_GM_SDV_16CH_TOP</span></div>
+                                </div>
+                                <div class="space-y-1.5 bg-slate-50 p-2.5 rounded border border-slate-200">
+                                    <div class="bg-slate-700 text-white px-2 py-1 rounded font-bold text-[11px] uppercase flex justify-between">
+                                        <span>LADO BOTTOM (SIDE B / SOLDER)</span><span class="font-mono text-[10px]">SMT BOT</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-200 py-1"><span>Stencil BOT (ID / Espesor):</span><span id="pcbaStencilBot" class="font-mono font-bold">ST-4201545-B (100 µm)</span></div>
+                                    <div class="flex justify-between border-b border-slate-200 py-1"><span>Programa Impresora (DEK/MPM):</span><span id="pcbaPrinterBot" class="font-mono font-bold text-harman-blue">GM_SDV_16CH_BOT</span></div>
+                                    <div class="flex justify-between py-1"><span>Programa Pick & Place BOT:</span><span id="pcbaPnpBot" class="font-mono font-bold text-emerald-700">NPM_GM_SDV_16CH_BOT</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 2B: Matriz Programas PCBA (Alimentación) -->
+            <div id="pcba-sub-matriz" class="pcba-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 space-y-3 text-white">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-sm font-bold">Matriz Programas PCBA (Alimentación)</h3>
+                    <button onclick="openPcbaAddModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg">
+                        <i class="fa-solid fa-plus mr-1"></i> Nuevo Registro PCBA
+                    </button>
+                </div>
+                <div class="overflow-x-auto border border-slate-700 rounded-lg">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-slate-900 text-slate-400 font-mono text-[10px] uppercase border-b border-slate-700">
+                            <tr>
+                                <th class="p-3">CRF</th>
+                                <th class="p-3">Cliente</th>
+                                <th class="p-3">Proyecto</th>
+                                <th class="p-3">NP PCBA</th>
+                                <th class="p-3 text-center">Rev</th>
+                                <th class="p-3">PnP TOP</th>
+                                <th class="p-3">Perfil Reflow</th>
+                                <th class="p-3">Coating</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pcbaFullTableBody" class="divide-y divide-slate-700 text-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 2C: Perfiles Reflow & Soldadura -->
+            <div id="pcba-sub-reflow" class="pcba-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 space-y-3 text-white">
+                <h3 class="text-sm font-bold">Perfiles Térmicos Reflow & Parámetros de Pasta</h3>
+                <div class="overflow-x-auto border border-slate-700 rounded-lg">
+                    <table class="w-full text-left text-xs font-mono border-collapse">
+                        <thead class="bg-slate-900 text-slate-400 text-[10px] uppercase border-b border-slate-700">
+                            <tr>
+                                <th class="p-3">Perfil Reflow</th>
+                                <th class="p-3">Soldadura en Pasta</th>
+                                <th class="p-3 text-center">Pico (°C)</th>
+                                <th class="p-3 text-center">TAL (seg)</th>
+                                <th class="p-3 text-center">N2 (ppm)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pcbaReflowTableBody" class="divide-y divide-slate-700 text-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 2D: Cuadro de Cambios -->
+            <div id="pcba-sub-cambios" class="pcba-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 space-y-2 text-white">
+                <h3 class="text-sm font-bold">Control de Revisiones y Cuadro de Cambios PCBA</h3>
+                <p class="text-xs text-slate-400">Rev 01 (2026-03-10): Liberación inicial Matriz PCBA • Rev 02 (2026-06-08): Actualización perfiles SAC305, Selectiva y Coating.</p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- MATRIZ 3 COMPLETA: AME MATRIZ DE PARTES PILOTOS (IMAGEN 1)        -->
+        <!-- ================================================================= -->
+        <section id="matrix-pilotos" class="matrix-panel hidden space-y-3">
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 text-white flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white px-2.5 py-1 rounded font-black text-harman-blue italic text-lg">HARMAN</div>
+                    <div>
+                        <h2 class="text-sm font-bold">AME Matriz de Partes Pilotos</h2>
+                        <p class="text-[11px] text-slate-400">Consulta por CRF • DATA IO • PCBA_MRT • HAFT</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="switchPilotosSubTab('pil-sub-dataio')" id="pil-btn-dataio" class="px-3.5 py-1.5 rounded-t-lg text-xs font-bold bg-harman-sky text-slate-950">DATA IO</button>
+                    <button onclick="switchPilotosSubTab('pil-sub-pcbamrt')" id="pil-btn-pcbamrt" class="px-3.5 py-1.5 rounded-t-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">PCBA_MRT</button>
+                    <button onclick="switchPilotosSubTab('pil-sub-haft')" id="pil-btn-haft" class="px-3.5 py-1.5 rounded-t-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">HAFT</button>
+                    <button onclick="switchPilotosSubTab('pil-sub-infodataio')" id="pil-btn-infodataio" class="px-3.5 py-1.5 rounded-t-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-database text-sky-400 mr-1"></i> Informacion DataIO
+                    </button>
+                    <button onclick="switchPilotosSubTab('pil-sub-infopcba')" id="pil-btn-infopcba" class="px-3.5 py-1.5 rounded-t-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                        <i class="fa-solid fa-table text-emerald-400 mr-1"></i> Informacion PCBA o MRT
+                    </button>
+                </div>
+            </div>
+
+            <div class="no-print bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-slate-300 font-bold"><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> CRFs Disponibles:</span>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="selectPilotosCRF('GM170326_1')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-sky hover:text-slate-950 text-sky-300 border border-slate-700 rounded font-mono font-bold">GM170326_1 (GM)</button>
+                    <button onclick="selectPilotosCRF('ST241125_8')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-sky hover:text-slate-950 text-sky-300 border border-slate-700 rounded font-mono font-bold">ST241125_8 (Stellantis)</button>
+                    <button onclick="selectPilotosCRF('SU280825_3')" class="px-2.5 py-1 bg-slate-900 hover:bg-harman-sky hover:text-slate-950 text-sky-300 border border-slate-700 rounded font-mono font-bold">SU280825_3 (Subaru)</button>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 3A: DATA IO -->
+            <div id="pil-sub-dataio" class="pil-sub-view bg-harman-sky border-2 border-slate-900 shadow-2xl p-4 sm:p-6 text-slate-950 rounded-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center mb-6">
+                    <div class="lg:col-span-2">
+                        <div class="text-2xl font-black tracking-tighter text-harman-blue italic leading-none">HARMAN</div>
+                        <div class="text-[8px] font-bold tracking-widest text-harman-darkblue mt-0.5">A SAMSUNG COMPANY</div>
+                    </div>
+                    <div class="lg:col-span-6 excel-banner-bevel py-3 px-4 text-center shadow-md">
+                        <span class="text-white font-bold text-xs sm:text-sm tracking-wider uppercase">
+                            INGRESA EL NUMERO CORRESPONDIENTE DE CRF
+                        </span>
+                    </div>
+                    <div class="lg:col-span-4 flex items-center gap-2">
+                        <input type="text" id="pilotosCrfInput" value="GM170326_1" onkeydown="if(event.key==='Enter') executePilotosCRF()" class="w-full bg-white border-2 border-slate-900 py-2 px-3 text-center font-bold text-sm code-font text-slate-950 uppercase">
+                        <button onclick="executePilotosCRF()" class="px-3.5 py-2.5 bg-harman-banner hover:bg-slate-900 text-white font-bold text-xs border border-slate-900">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-2 text-xs">
+                    <div class="space-y-2">
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Customer:</label><div id="pil-customer" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">GM</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">PCBA PN</label><div id="pil-pcba-pn" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold code-font">4194936</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Descripcion</label><div id="pil-desc" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">PCBA 7050 MAIN J6ep VAVE DV GM G201</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Programa</label><div id="pil-prog" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">GM PHASE 2 NON RESILIENT AMP</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Develop. Phase</label><div id="pil-phase" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">DV</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">MBOM CN</label><div id="pil-mbom" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold code-font">CN0041371</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">EBOM CN</label><div id="pil-ebom" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold code-font">CN0040800</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">VJI</label><div id="pil-vji" class="col-span-8 bg-harman-skybox border border-slate-900 py-2 px-3 text-center font-bold code-font">VJI-653</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Equipment</label><div id="pil-eq1" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">FlashPakIII</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">IC Blank 1</label><div id="pil-blank1" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold code-font">3411931</div></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Equipment IC 2</label><div id="pil-eq2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">IC Blank 2</label><div id="pil-blank2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Programmed IC 2</label><div id="pil-prog2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Checksum IC 2</label><div id="pil-cs2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Cantidad IC 2</label><div id="pil-qty2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Descripcion IC 2</label><div id="pil-desc2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Referencia IC 2</label><div id="pil-ref2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">SW Path File / CN IC 2</label><div id="pil-sw2" class="col-span-8 bg-harman-skybox border border-slate-900 py-2 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Socket IC 2</label><div id="pil-sock2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                        <div class="grid grid-cols-12 items-center gap-2"><label class="col-span-4 font-semibold">Adaptador IC 2</label><div id="pil-adap2" class="col-span-8 bg-harman-skybox border border-slate-900 py-1.5 px-3 text-center font-bold">N/A</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 3B: PCBA_MRT -->
+            <div id="pil-sub-pcbamrt" class="pil-sub-view hidden bg-harman-sky border-2 border-slate-900 p-5 text-slate-950 rounded-sm">
+                <h3 class="text-sm font-black uppercase border-b-2 border-slate-900 pb-2 mb-3">PCBA_MRT — CRF: <span id="pil-pm-crf" class="code-font">GM170326_1</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">MRT PN / Rev: <span id="pil-pm-mrt" class="code-font">4203469 (A)</span></div>
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">PCBA PN / Rev: <span id="pil-pm-pcba" class="code-font">4194936 (A)</span></div>
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">Cantidad Corrida: <span id="pil-pm-qty" class="code-font">45 Pzas</span></div>
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">Ingeniero AME: <span id="pil-pm-eng">Ing. Carlos Méndez</span></div>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 3C: HAFT -->
+            <div id="pil-sub-haft" class="pil-sub-view hidden bg-harman-sky border-2 border-slate-900 p-5 text-slate-950 rounded-sm">
+                <h3 class="text-sm font-black uppercase border-b-2 border-slate-900 pb-2 mb-3">HAFT — CRF: <span id="pil-hf-crf" class="code-font">GM170326_1</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">Estación HAFT: <span id="pil-hf-st" class="code-font">HAFT-G201-ST01</span></div>
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">Fixture HAFT: <span id="pil-hf-fix" class="code-font">H-09-HAFTFIX-G201-01</span></div>
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">Test Plan: <span id="pil-hf-tp" class="code-font">TP_GM_G201_DV_v2.seq</span></div>
+                    <div class="bg-harman-skybox border border-slate-900 p-2.5 font-bold">Estatus: <span id="pil-hf-status" class="code-font">LIBERADO PARA DV</span></div>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 3D: Informacion DataIO -->
+            <div id="pil-sub-infodataio" class="pil-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 text-white space-y-3">
+                <h3 class="text-sm font-bold">Informacion DataIO (Tabla Fuente por CRF)</h3>
+                <div class="overflow-x-auto border border-slate-700 rounded-lg">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-slate-900 text-slate-400 font-mono text-[10px] uppercase border-b border-slate-700">
+                            <tr>
+                                <th class="p-3">CRF</th>
+                                <th class="p-3">Customer</th>
+                                <th class="p-3">PCBA PN</th>
+                                <th class="p-3">Descripcion</th>
+                                <th class="p-3">Phase</th>
+                                <th class="p-3">VJI</th>
+                                <th class="p-3">Equipment</th>
+                                <th class="p-3">IC Blank 1</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pilInfoDataIoBody" class="divide-y divide-slate-700 text-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-pestaña 3E: Informacion PCBA o MRT -->
+            <div id="pil-sub-infopcba" class="pil-sub-view hidden bg-slate-800 border border-slate-700 rounded-xl p-4 text-white space-y-3">
+                <h3 class="text-sm font-bold">Informacion PCBA o MRT</h3>
+                <div class="overflow-x-auto border border-slate-700 rounded-lg">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-slate-900 text-slate-400 font-mono text-[10px] uppercase border-b border-slate-700">
+                            <tr>
+                                <th class="p-3">CRF</th>
+                                <th class="p-3">Customer</th>
+                                <th class="p-3">Programa</th>
+                                <th class="p-3">MRT PN</th>
+                                <th class="p-3">PCBA PN</th>
+                                <th class="p-3">Estación HAFT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pilInfoPcbaBody" class="divide-y divide-slate-700 text-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PARA AGREGAR NUEVO REGISTRO EN MATRIZ FA -->
+    <div id="modalAddFA" class="no-print hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-lg w-full p-6 text-white space-y-3 text-xs">
+            <h3 class="text-sm font-bold border-b border-slate-700 pb-2">Nuevo Registro en Matriz FA</h3>
+            <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-slate-400">CRF:</label><input id="newFaCrf" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+                <div><label class="text-slate-400">Cliente:</label><input id="newFaCust" class="w-full bg-slate-900 border border-slate-700 rounded p-2"></div>
+                <div class="col-span-2"><label class="text-slate-400">Proyecto:</label><input id="newFaProj" class="w-full bg-slate-900 border border-slate-700 rounded p-2"></div>
+                <div><label class="text-slate-400">NP MRT:</label><input id="newFaNp" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+                <div><label class="text-slate-400">Rev:</label><input id="newFaRev" value="A" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font uppercase"></div>
+                <div><label class="text-slate-400">Prog. PVA:</label><input id="newFaPva" value="NA" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+                <div><label class="text-slate-400">Prog. SGF:</label><input id="newFaSgf" value="NA" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-700">
+                <button onclick="document.getElementById('modalAddFA').classList.add('hidden')" class="px-3 py-1.5 bg-slate-700 rounded font-bold">Cancelar</button>
+                <button onclick="saveNewFaRecord()" class="px-4 py-1.5 bg-harman-blue rounded font-bold">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA AGREGAR NUEVO REGISTRO EN MATRIZ PCBA -->
+    <div id="modalAddPCBA" class="no-print hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-lg w-full p-6 text-white space-y-3 text-xs">
+            <h3 class="text-sm font-bold border-b border-slate-700 pb-2">Nuevo Registro en Matriz PCBA</h3>
+            <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-slate-400">CRF:</label><input id="newPcbaCrf" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+                <div><label class="text-slate-400">Cliente:</label><input id="newPcbaCust" class="w-full bg-slate-900 border border-slate-700 rounded p-2"></div>
+                <div class="col-span-2"><label class="text-slate-400">Proyecto PCBA:</label><input id="newPcbaProj" class="w-full bg-slate-900 border border-slate-700 rounded p-2"></div>
+                <div><label class="text-slate-400">NP PCBA:</label><input id="newPcbaNp" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+                <div><label class="text-slate-400">Rev:</label><input id="newPcbaRev" value="A" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font uppercase"></div>
+                <div><label class="text-slate-400">PnP TOP:</label><input id="newPcbaPnp" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+                <div><label class="text-slate-400">Perfil Reflow:</label><input id="newPcbaReflow" value="HELLER_SAC305_STD" class="w-full bg-slate-900 border border-slate-700 rounded p-2 code-font"></div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-700">
+                <button onclick="document.getElementById('modalAddPCBA').classList.add('hidden')" class="px-3 py-1.5 bg-slate-700 rounded font-bold">Cancelar</button>
+                <button onclick="saveNewPcbaRecord()" class="px-4 py-1.5 bg-emerald-600 rounded font-bold">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sampleFA = [
+            { crf: "GM100326_4", customer: "GM", project: "AMP SDV 2.0 AUX HP 15CH 25V DV MRT G254", np: "4203469", rev: "A", progInspPva: "NA", pva: "NA", fixPva: "NA", marcaPva: "NA / NA", progInspSgf: "NA", sgf: "GM SDV 15CH", fixSgf: "H-09-SCHEUGFIX-A-FA-01", marcaSgf: "MOMENTIVE / 41100411", punta: "TORX PLUS 10IP", comments: "CDA: 4201545 / Programa para plasma cover - Dissible_Cover_15CH / Programa para plasma Housing - Housing_15CH / Programa en sealent B25 Y B25 / Programa de Leak Test - Leak_Test_15CH" },
+            { crf: "ST241125_8", customer: "Stellantis", project: "HU R1L-R LATAM SB DV1 MRT C150", np: "4195175", rev: "A", progInspPva: "INSP-ST-01", pva: "ST R1 LOW", fixPva: "H-10-PFPVAFIXU-A-FA-01", marcaPva: "Hala / 2807513", progInspSgf: "NA", sgf: "NA", fixSgf: "NA", marcaSgf: "NA / NA", punta: "TORX PLUS 10IP", comments: "Liberado para producción en Serie. CDA STLALATAM 2026." },
+            { crf: "SU140426_2", customer: "Subaru", project: "SUBARU DCM 5G", np: "4195389", rev: "A", progInspPva: "INSP-SU-5G", pva: "SUBARU 5G MAIN", fixPva: "H-10-SUB5G-FIX", marcaPva: "Momentive / TIA241GF", progInspSgf: "NA", sgf: "SGF-SUB-5G-01", fixSgf: "H-10-SUB5G-SGF", marcaSgf: "Momentive / TIA241GF", punta: "TORX 8IP", comments: "Verificar precarga SGF 2.5 Bar antes de ensamble." },
+            { crf: "ST241125_9", customer: "Stellantis", project: "R1 Low Associated Display", np: "4196785", rev: "A", progInspPva: "NA", pva: "STLA R1 Associated Display", fixPva: "H-10-PFPVAFIXU-A-FA-01", marcaPva: "Hala / 2807513", progInspSgf: "NA", sgf: "NA", fixSgf: "NA", marcaSgf: "NA / NA", punta: "TORX PLUS 10IP", comments: "Requiere fixture especial H-10 para montaje de pantalla." }
+        ];
+
+        const samplePVA = [
+            { marca: "Hala", np: "2807513", preA: "60.0", preB: "60.0", rpmA: "20.0", rpmB: "20.0" },
+            { marca: "Momentive", np: "TIA241GF", preA: "65.0", preB: "65.0", rpmA: "25.0", rpmB: "25.0" }
+        ];
+
+        const sampleSGF = [
+            { marca: "MOMENTIVE", np: "41100411", cab: "1.5", prim: "0.2", vol: "2.0", cart: "1.5", pot: "60" },
+            { marca: "Momentive", np: "TIA241GF", cab: "2.0", prim: "0.3", vol: "3.5", cart: "2.0", pot: "45" }
+        ];
+
+        const samplePCBA = [
+            { crf: "GM100326_4", customer: "GM", project: "AMP SDV 2.0 AUX HP 16CH MAIN PCBA", np: "4201545", rev: "A", bare: "PCB-4201540-01 (Panel 2-Up)", stencilTop: "ST-4201545-T (120 µm)", printerTop: "GM_SDV_16CH_TOP", pnpTop: "NPM_GM_SDV_16CH_TOP", stencilBot: "ST-4201545-B (100 µm)", printerBot: "GM_SDV_16CH_BOT", pnpBot: "NPM_GM_SDV_16CH_BOT", reflow: "HELLER_SAC305_HEAVY_16CH", coating: "NORDSON_GM_SDV_16CH" },
+            { crf: "ST241125_8", customer: "Stellantis", project: "HU R1L-R LATAM SB DV1 MAIN PCBA", np: "4195170", rev: "A", bare: "PCB-4195168-01 (Panel 2-Up)", stencilTop: "ST-4195170-T (120 µm)", printerTop: "STLA_R1L_MAIN_TOP", pnpTop: "NPM_STLA_R1L_TOP", stencilBot: "ST-4195170-B (100 µm)", printerBot: "STLA_R1L_MAIN_BOT", pnpBot: "NPM_STLA_R1L_BOT", reflow: "HELLER_SAC305_STD_R1L", coating: "NA" },
+            { crf: "SU140426_2", customer: "Subaru", project: "SUBARU DCM 5G TELEMATICS PCBA", np: "4195385", rev: "A", bare: "PCB-4195380-02 (Panel 4-Up)", stencilTop: "ST-4195385-T (100 µm)", printerTop: "SUB_DCM5G_TOP", pnpTop: "NPM_SUB_DCM5G_TOP", stencilBot: "ST-4195385-B (100 µm)", printerBot: "SUB_DCM5G_BOT", pnpBot: "NPM_SUB_DCM5G_BOT", reflow: "HELLER_SAC305_RF_5G", coating: "NORDSON_SUB_DCM5G" }
+        ];
+
+        const sampleReflow = [
+            { name: "HELLER_SAC305_HEAVY_16CH", paste: "Indium 8.9HF (SAC305)", peak: "242 - 246", tal: "65 - 80", n2: "< 500" },
+            { name: "HELLER_SAC305_STD_R1L", paste: "Alpha CVP-390 (SAC305)", peak: "238 - 244", tal: "55 - 75", n2: "< 800" },
+            { name: "HELLER_SAC305_RF_5G", paste: "Indium 8.9HF (SAC305)", peak: "240 - 245", tal: "60 - 75", n2: "< 300" }
+        ];
+
+        const samplePilotos = [
+            { crf: "GM170326_1", customer: "GM", pcbaPn: "4194936", desc: "PCBA 7050 MAIN J6ep VAVE DV GM G201", prog: "GM PHASE 2 NON RESILIENT AMP", phase: "DV", mbom: "CN0041371", ebom: "CN0040800", vji: "VJI-653", eq1: "FlashPakIII", blank1: "3411931", mrt: "4203469 (A)", qty: "45 Pzas", eng: "Ing. Carlos Méndez", haftSt: "HAFT-G201-ST01", haftFix: "H-09-HAFTFIX-G201-01", haftTp: "TP_GM_G201_DV_v2.seq", haftStatus: "LIBERADO PARA DV" },
+            { crf: "ST241125_8", customer: "Stellantis", pcbaPn: "4195170", desc: "PCBA HU R1L-R LATAM SB DV1", prog: "STELLANTIS R1 LOW LATAM", phase: "DV1", mbom: "CN0039810", ebom: "CN0039750", vji: "VJI-612", eq1: "FlashPakIII", blank1: "3410820", mrt: "4195175 (A)", qty: "60 Pzas", eng: "Ing. Roberto Gómez", haftSt: "HAFT-STLA-R1L-02", haftFix: "H-09-HAFTFIX-R1L-02", haftTp: "TP_STLA_R1LOW_DV1.seq", haftStatus: "LIBERADO PARA DV1" },
+            { crf: "SU280825_3", customer: "Subaru", pcbaPn: "4192005", desc: "PCBA SUBARU IVI CCU MAIN", prog: "SUBARU IVI CCU", phase: "DV2", mbom: "CN0040112", ebom: "CN0040090", vji: "VJI-630", eq1: "FlashPakIII", blank1: "3412105", mrt: "4195389 (A)", qty: "50 Pzas", eng: "Ing. Alejandro Torres", haftSt: "HAFT-SUB-CCU-01", haftFix: "H-09-HAFTFIX-CCU-01", haftTp: "TP_SUBARU_CCU_DV2.seq", haftStatus: "LIBERADO PARA DV2" }
+        ];
+
+        function openHome() {
+            document.getElementById('matrix-workspace').classList.add('hidden');
+            document.getElementById('home-portal').classList.remove('hidden');
+            document.getElementById('btnBackHome').classList.add('hidden');
+        }
+
+        function openMatrix(matrixId) {
+            document.getElementById('home-portal').classList.add('hidden');
+            document.getElementById('matrix-workspace').classList.remove('hidden');
+            document.getElementById('btnBackHome').classList.remove('hidden');
+
+            document.querySelectorAll('.matrix-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(matrixId).classList.remove('hidden');
+
+            if (matrixId === 'matrix-fa') {
+                executeFaSearch();
+                renderFaSubTables();
+            }
+            if (matrixId === 'matrix-pcba') {
+                executePcbaSearch();
+                renderPcbaSubTables();
+            }
+            if (matrixId === 'matrix-pilotos') {
+                executePilotosCRF();
+                renderPilotosSubTables();
+            }
+        }
+
+        // --- MATRIZ 1 (FA) ---
+        function switchFaSubTab(subId) {
+            document.querySelectorAll('.fa-sub-view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(subId).classList.remove('hidden');
+        }
+
+        function quickLoadFA(np, rev) {
+            document.getElementById('faSearchNP').value = np;
+            document.getElementById('faSearchREV').value = rev;
+            switchFaSubTab('fa-sub-caratula');
+            executeFaSearch();
+        }
+
+        function executeFaSearch() {
+            const np = document.getElementById('faSearchNP').value.trim().toLowerCase();
+            const found = sampleFA.find(x => x.np.toLowerCase() === np) || sampleFA[0];
+            document.getElementById('faCardCliente').innerText = found.customer;
+            document.getElementById('faCardProyecto').innerText = found.project;
+            document.getElementById('faProgInspPva').innerText = found.progInspPva;
+            document.getElementById('faProgPva').innerText = found.pva;
+            document.getElementById('faFixPva').innerText = found.fixPva;
+            document.getElementById('faMarcaPva').innerText = found.marcaPva;
+            document.getElementById('faProgInspSgf').innerText = found.progInspSgf;
+            document.getElementById('faProgSgf').innerText = found.sgf;
+            document.getElementById('faFixSgf').innerText = found.fixSgf;
+            document.getElementById('faMarcaSgf').innerText = found.marcaSgf;
+            document.getElementById('faCardComentarios').innerText = found.comments;
+        }
+
+        function renderFaSubTables() {
+            document.getElementById('faFullTableBody').innerHTML = sampleFA.map(r => `
+                <tr class="hover:bg-slate-700/50">
+                    <td class="p-3 font-mono text-slate-400">${r.crf}</td>
+                    <td class="p-3 font-bold text-white">${r.customer}</td>
+                    <td class="p-3">${r.project}</td>
+                    <td class="p-3 font-mono font-bold text-emerald-400">${r.np}</td>
+                    <td class="p-3 text-center font-bold">${r.rev}</td>
+                    <td class="p-3 font-mono">${r.pva}</td>
+                    <td class="p-3 font-mono text-cyan-300">${r.sgf}</td>
+                    <td class="p-3 font-mono text-amber-300">${r.punta}</td>
+                    <td class="p-3 text-right"><button onclick="quickLoadFA('${r.np}','${r.rev}')" class="px-2 py-1 bg-harman-blue text-white rounded text-[10px] font-bold">Ver</button></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('faPvaTableBody').innerHTML = samplePVA.map(p => `
+                <tr><td class="p-3 font-bold">${p.marca}</td><td class="p-3 text-sky-300">${p.np}</td><td class="p-3 text-center">${p.preA}</td><td class="p-3 text-center">${p.preB}</td><td class="p-3 text-center">${p.rpmA}</td><td class="p-3 text-center">${p.rpmB}</td></tr>
+            `).join('');
+
+            document.getElementById('faSgfTableBody').innerHTML = sampleSGF.map(s => `
+                <tr><td class="p-3 font-bold">${s.marca}</td><td class="p-3 text-cyan-300">${s.np}</td><td class="p-3 text-center">${s.cab}</td><td class="p-3 text-center">${s.prim}</td><td class="p-3 text-center">${s.vol}</td><td class="p-3 text-center">${s.cart}</td><td class="p-3 text-center text-amber-300">${s.pot}</td></tr>
+            `).join('');
+        }
+
+        function openFaAddModal() { document.getElementById('modalAddFA').classList.remove('hidden'); }
+        function saveNewFaRecord() {
+            const np = document.getElementById('newFaNp').value.trim();
+            if (!np) return;
+            sampleFA.unshift({
+                crf: document.getElementById('newFaCrf').value.trim() || "CRF_NEW",
+                customer: document.getElementById('newFaCust').value.trim() || "GM",
+                project: document.getElementById('newFaProj').value.trim() || "PROYECTO FA",
+                np,
+                rev: document.getElementById('newFaRev').value.trim().toUpperCase() || "A",
+                progInspPva: "NA",
+                pva: document.getElementById('newFaPva').value.trim() || "NA",
+                fixPva: "NA",
+                marcaPva: "NA / NA",
+                progInspSgf: "NA",
+                sgf: document.getElementById('newFaSgf').value.trim() || "NA",
+                fixSgf: "NA",
+                marcaSgf: "NA / NA",
+                punta: "TORX PLUS 10IP",
+                comments: "Registro agregado desde Matriz FA."
+            });
+            document.getElementById('modalAddFA').classList.add('hidden');
+            renderFaSubTables();
+            quickLoadFA(np, document.getElementById('newFaRev').value.trim().toUpperCase() || "A");
+        }
+
+        // --- MATRIZ 2 (PCBA) ---
+        function switchPcbaSubTab(subId) {
+            document.querySelectorAll('.pcba-sub-view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(subId).classList.remove('hidden');
+        }
+
+        function quickLoadPCBA(np, rev) {
+            document.getElementById('pcbaSearchNP').value = np;
+            document.getElementById('pcbaSearchREV').value = rev;
+            switchPcbaSubTab('pcba-sub-caratula');
+            executePcbaSearch();
+        }
+
+        function executePcbaSearch() {
+            const np = document.getElementById('pcbaSearchNP').value.trim().toLowerCase();
+            const found = samplePCBA.find(x => x.np.toLowerCase() === np) || samplePCBA[0];
+            document.getElementById('pcbaCardCliente').innerText = found.customer;
+            document.getElementById('pcbaCardProyecto').innerText = found.project;
+            document.getElementById('pcbaCardCrf').innerText = `${found.crf} | ${found.bare}`;
+            document.getElementById('pcbaStencilTop').innerText = found.stencilTop;
+            document.getElementById('pcbaPrinterTop').innerText = found.printerTop;
+            document.getElementById('pcbaPnpTop').innerText = found.pnpTop;
+            document.getElementById('pcbaStencilBot').innerText = found.stencilBot;
+            document.getElementById('pcbaPrinterBot').innerText = found.printerBot;
+            document.getElementById('pcbaPnpBot').innerText = found.pnpBot;
+        }
+
+        function renderPcbaSubTables() {
+            document.getElementById('pcbaFullTableBody').innerHTML = samplePCBA.map(r => `
+                <tr class="hover:bg-slate-700/50">
+                    <td class="p-3 font-mono text-slate-400">${r.crf}</td>
+                    <td class="p-3 font-bold text-white">${r.customer}</td>
+                    <td class="p-3">${r.project}</td>
+                    <td class="p-3 font-mono font-bold text-emerald-400">${r.np}</td>
+                    <td class="p-3 text-center font-bold">${r.rev}</td>
+                    <td class="p-3 font-mono text-sky-300">${r.pnpTop}</td>
+                    <td class="p-3 font-mono text-rose-300">${r.reflow}</td>
+                    <td class="p-3 font-mono text-cyan-300">${r.coating}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('pcbaReflowTableBody').innerHTML = sampleReflow.map(rf => `
+                <tr><td class="p-3 font-bold text-rose-300">${rf.name}</td><td class="p-3">${rf.paste}</td><td class="p-3 text-center text-amber-300">${rf.peak} °C</td><td class="p-3 text-center text-emerald-300">${rf.tal} s</td><td class="p-3 text-center">${rf.n2} ppm</td></tr>
+            `).join('');
+        }
+
+        function openPcbaAddModal() { document.getElementById('modalAddPCBA').classList.remove('hidden'); }
+        function saveNewPcbaRecord() {
+            const np = document.getElementById('newPcbaNp').value.trim();
+            if (!np) return;
+            samplePCBA.unshift({
+                crf: document.getElementById('newPcbaCrf').value.trim() || "CRF_PCBA",
+                customer: document.getElementById('newPcbaCust').value.trim() || "GM",
+                project: document.getElementById('newPcbaProj').value.trim() || "PCBA PILOT",
+                np,
+                rev: document.getElementById('newPcbaRev').value.trim().toUpperCase() || "A",
+                bare: "PCB-PILOT-01",
+                stencilTop: "ST-TOP (120 µm)",
+                printerTop: "PRINTER_TOP",
+                pnpTop: document.getElementById('newPcbaPnp').value.trim() || "NPM_TOP",
+                stencilBot: "ST-BOT (100 µm)",
+                printerBot: "PRINTER_BOT",
+                pnpBot: "NPM_BOT",
+                reflow: document.getElementById('newPcbaReflow').value.trim() || "HELLER_SAC305_STD",
+                coating: "NA"
+            });
+            document.getElementById('modalAddPCBA').classList.add('hidden');
+            renderPcbaSubTables();
+            quickLoadPCBA(np, document.getElementById('newPcbaRev').value.trim().toUpperCase() || "A");
+        }
+
+        // --- MATRIZ 3 (PARTES PILOTOS / DATA IO) ---
+        function switchPilotosSubTab(subId) {
+            document.querySelectorAll('.pil-sub-view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(subId).classList.remove('hidden');
+        }
+
+        function selectPilotosCRF(code) {
+            document.getElementById('pilotosCrfInput').value = code;
+            switchPilotosSubTab('pil-sub-dataio');
+            executePilotosCRF();
+        }
+
+        function executePilotosCRF() {
+            const q = document.getElementById('pilotosCrfInput').value.trim().toUpperCase();
+            const found = samplePilotos.find(x => x.crf.toUpperCase() === q) || samplePilotos[0];
+            document.getElementById('pil-customer').innerText = found.customer;
+            document.getElementById('pil-pcba-pn').innerText = found.pcbaPn;
+            document.getElementById('pil-desc').innerText = found.desc;
+            document.getElementById('pil-prog').innerText = found.prog;
+            document.getElementById('pil-phase').innerText = found.phase;
+            document.getElementById('pil-mbom').innerText = found.mbom;
+            document.getElementById('pil-ebom').innerText = found.ebom;
+            document.getElementById('pil-vji').innerText = found.vji;
+            document.getElementById('pil-eq1').innerText = found.eq1;
+            document.getElementById('pil-blank1').innerText = found.blank1;
+
+            document.getElementById('pil-pm-crf').innerText = found.crf;
+            document.getElementById('pil-pm-mrt').innerText = found.mrt;
+            document.getElementById('pil-pm-pcba').innerText = found.pcbaPn;
+            document.getElementById('pil-pm-qty').innerText = found.qty;
+            document.getElementById('pil-pm-eng').innerText = found.eng;
+
+            document.getElementById('pil-hf-crf').innerText = found.crf;
+            document.getElementById('pil-hf-st').innerText = found.haftSt;
+            document.getElementById('pil-hf-fix').innerText = found.haftFix;
+            document.getElementById('pil-hf-tp').innerText = found.haftTp;
+            document.getElementById('pil-hf-status').innerText = found.haftStatus;
+        }
+
+        function renderPilotosSubTables() {
+            document.getElementById('pilInfoDataIoBody').innerHTML = samplePilotos.map(p => `
+                <tr><td class="p-3 font-mono font-bold text-amber-400">${p.crf}</td><td class="p-3 font-bold">${p.customer}</td><td class="p-3 font-mono text-sky-300">${p.pcbaPn}</td><td class="p-3">${p.desc}</td><td class="p-3 font-bold">${p.phase}</td><td class="p-3 font-mono">${p.vji}</td><td class="p-3">${p.eq1}</td><td class="p-3 font-mono">${p.blank1}</td></tr>
+            `).join('');
+
+            document.getElementById('pilInfoPcbaBody').innerHTML = samplePilotos.map(p => `
+                <tr><td class="p-3 font-mono font-bold text-amber-400">${p.crf}</td><td class="p-3 font-bold">${p.customer}</td><td class="p-3">${p.prog}</td><td class="p-3 font-mono text-emerald-400">${p.mrt}</td><td class="p-3 font-mono text-sky-300">${p.pcbaPn}</td><td class="p-3 font-mono">${p.haftSt}</td></tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
